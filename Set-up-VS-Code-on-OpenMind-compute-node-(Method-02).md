@@ -50,7 +50,7 @@ NOTE (Important):
 2. Now go to VSCode and connect to the `openmind-node` and you should be on the compute node.
 
 #### Final notes:
-1. Note that you may not have access to the compute node as soon as you run the `cat submit.sh | ...` command. Hence, I added the following lines in `tunnel.sh` to notify me when the job began (i.e. when the node is available) so step 2 doesn't fail.
+1. Note that you may not have access to the compute node as soon as you run the `cat submit.sh | ...` command. Hence, I added the following lines in `tunnel.sh` to notify me when the job began (i.e. when the node is available) so step 2 doesn't fail. Of course, please use your own e-mail ID so I don't get your notifications.
 
 ```
 #SBATCH --mail-user=hgazula@mit.edu
