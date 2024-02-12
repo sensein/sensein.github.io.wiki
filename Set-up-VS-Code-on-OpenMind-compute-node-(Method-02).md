@@ -21,7 +21,7 @@ a. https://github.mit.edu/MGHPCC/OpenMind/wiki/Configuring-password-less-SSH-log
 
 NOTE: The private key file `id_rsa` could be whatever you named it to in your machine.
 
-2. Create another script named `script.sh` (or whatever name you prefer) with the following line.
+2. Create another script named `submit.sh` (or whatever name you prefer) with the following line.
 
 ```
 sbatch tunnel.sh
