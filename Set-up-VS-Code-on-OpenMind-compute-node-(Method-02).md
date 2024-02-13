@@ -10,28 +10,40 @@ a. https://github.mit.edu/MGHPCC/OpenMind/wiki/Configuring-password-less-SSH-log
 ```
 #!/bin/bash
 #SBATCH --job-name="tunnel"
-#SBATCH --time=8:00:00     # walltime
+#SBATCH --partition=gablab
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=1
+#SBATCH --gres=gpu:1
+#SBATCH --mem=4G
+#SBATCH --time=00:15:00     # walltime
 #SBATCH --output="tunnel.out"
 #SBATCH --error="tunnel.err"
+#SBATCH --open-mode=append
 #SBATCH --mail-user=hgazula@mit.edu
 #SBATCH --mail-type=BEGIN
 
-/usr/sbin/sshd -D -p 2222 -f /dev/null -h ${HOME}/.ssh/id_rsa # uses the user key as the host key
+PORT=$(python -c 'import socket; s=socket.socket(); s.bind(("", 0)); print(s.getsockname()[1]); s.close()')
+
+scontrol update JobId="$SLURM_JOB_ID" Comment="$PORT"
+
+echo "********************************************************************"
+echo "Starting sshd in Slurm"
+echo "Date:" $(date)
+echo "Allocated node:" $(hostname)
+echo "Listening on:" $PORT
+echo "********************************************************************"
+
+/usr/sbin/sshd -D -p ${PORT} -f /dev/null -h ${HOME}/.ssh/id_rsa
+
 ```
 
 NOTE: The private key file `id_rsa` could be whatever you named it to in your machine.
 
-2. Create another script named `submit.sh` (or whatever name you prefer) with the following line.
-
-```
-sbatch tunnel.sh
-```
-
-3. Open the `${HOME}/.ssh/config` file on your local machine and add the following lines
+2. Open the `${HOME}/.ssh/config` file on your local machine and add the following lines
 
 ```
 Host openmind-node   # name it whatever you want
-    ProxyCommand ssh openmind "nc \$(squeue --me --name=tunnel --states=R -h -O NodeList) 2222"  # see note below
+    ProxyCommand ssh openmind "nc \$(squeue --me --name=tunnel --states=R -h -O NodeList,Comment)"  # see note below
     StrictHostKeyChecking no
     User hgazula  # of course, please change this to your user name
     IdentitiesOnly=yes
@@ -46,13 +58,22 @@ NOTE (Important):
 
 
 #### Every time (you want to connect to openmind)
-1. Open a terminal (vscode or wherever) and run `cat submit.sh | ssh openmind "bash -s"` (Once again, `ssh openmind` is how I connect to openmind and should be replaced with how you connect)
-2. Now go to VSCode and connect to the `openmind-node` and you should be on the compute node.
+1. On your local machine, open a terminal (vscode or wherever), navigate to the folder where you have your tunnel.sh and run the following command
+
+```
+scp tunnel.sh openmind:/destination/folder && scp openmind "sbatch /destination/folder/tunnel.sh"
+```
+
+In my case, if I want to copy the file to my home directory, the command would look like `scp tunnel.sh openmind:~ && scp openmind "sbatch tunnel.sh"`. (There are ways to create one ssh connection and run both the copy and sbatch commands but let's ignore it for now).
+
+2. Now go to VSCode and connect to the `openmind-node` and you should be on the compute node. As quick test (if you requested a GPU), run `nvidia-smi` at the command line to check the expected output.
 
 #### Final notes:
-1. Note that you may not have access to the compute node as soon as you run the `cat submit.sh | ...` command. Hence, I added the following lines in `tunnel.sh` to notify me when the job began (i.e. when the node is available) so step 2 doesn't fail. Of course, please use your own e-mail ID so I don't get your notifications.
+1. Note that you may not have access to the compute node as soon as you run the `scp ... && ssh ...` command. Hence, I added the following lines in `tunnel.sh` to notify me when the job began (i.e. when the node is available) so step 2 doesn't fail. Of course, please use your e-mail ID so I don't get your notifications.
 
 ```
 #SBATCH --mail-user=hgazula@mit.edu
 #SBATCH --mail-type=BEGIN
 ```
+
+2. You have to run `scp tunnel.sh openmind:~` every time you change the resources requested. If not, you can simply call `ssh openmind "sbatch tunnel.sh"` and move on to VSCode.
