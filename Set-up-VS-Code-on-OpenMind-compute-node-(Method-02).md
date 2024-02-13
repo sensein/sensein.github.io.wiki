@@ -76,4 +76,4 @@ In my case, if I want to copy the file to my home directory, the command would l
 #SBATCH --mail-type=BEGIN
 ```
 
-2. You have to run `scp tunnel.sh openmind:~` every time you change the resources requested. If not, you can simply call `ssh openmind "sbatch tunnel.sh"` and move on to VSCode.
+2. You have to run `scp tunnel.sh openmind:~` every time you change the resources requested. If not, you can simply call `ssh openmind "sbatch /path/to/tunnel.sh"` and move on to VSCode.
