@@ -64,7 +64,7 @@ NOTE (Important):
 scp tunnel.sh openmind:/destination/folder && scp openmind "sbatch /destination/folder/tunnel.sh"
 ```
 
-In my case, if I want to copy the file to my home directory, the command would look like `scp tunnel.sh openmind:~ && scp openmind "sbatch tunnel.sh"`. (There are ways to create one ssh connection and run both the copy and sbatch commands but let's ignore it for now).
+In my case, if I want to copy the file to my home directory, the command would look like `scp tunnel.sh openmind:~ && scp openmind "sbatch tunnel.sh"`. (There are ways to create one ssh connection and run both the copy and sbatch commands but let's ignore it for now). Jot down the JOBID (just in case) as it may come in handy later when you are done with your work.
 
 2. Now go to VSCode and connect to the `openmind-node` and you should be on the compute node. As quick test (if you requested a GPU), run `nvidia-smi` at the command line to check the expected output.
 
@@ -77,3 +77,5 @@ In my case, if I want to copy the file to my home directory, the command would l
 ```
 
 2. You have to run `scp tunnel.sh openmind:~` every time you change the resources requested. If not, you can simply call `ssh openmind "sbatch /path/to/tunnel.sh"` and move on to VSCode.
+
+3. When you are done with your work, you don't need the sshd listening anymore. Simply run `ssh openmind "cancel {JOBID}" to cancel the slurm job. This is important because releasing the resources is what a responsible user would do. :)
