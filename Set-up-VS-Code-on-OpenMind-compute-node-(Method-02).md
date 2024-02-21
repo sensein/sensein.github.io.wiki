@@ -64,9 +64,9 @@ NOTE (Important):
 scp tunnel.sh openmind:/destination/folder && scp openmind "sbatch /destination/folder/tunnel.sh"
 ```
 
-In my case, if I want to copy the file to my home directory, the command would look like `scp tunnel.sh openmind:~ && scp openmind "sbatch tunnel.sh"`. (There are ways to create one ssh connection and run both the copy and sbatch commands but let's ignore it for now). Jot down the JOBID (just in case) as it may come in handy later when you are done with your work.
+If I want to copy the file to my home directory, the command would look like `scp tunnel.sh openmind:~ && ssh openmind "sbatch tunnel.sh"`. (There are ways to create one SSH connection and run both the copy and sbatch commands but let's ignore it for now). Jot down the JOBID (just in case) as it may come in handy later when you finish your work.
 
-2. Now go to VSCode and connect to the `openmind-node` and you should be on the compute node. As quick test (if you requested a GPU), run `nvidia-smi` at the command line to check the expected output.
+2. Now go to VSCode and connect to the `openmind-node` and you should be on the compute node. As a quick test (if you requested a GPU), run `nvidia-smi` at the command line to check the expected output.
 
 #### Final notes:
 1. Note that you may not have access to the compute node as soon as you run the `scp ... && ssh ...` command. Hence, I added the following lines in `tunnel.sh` to notify me when the job began (i.e. when the node is available) so step 2 doesn't fail. Of course, please use your e-mail ID so I don't get your notifications.
