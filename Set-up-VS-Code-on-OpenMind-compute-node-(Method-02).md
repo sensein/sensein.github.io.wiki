@@ -1,4 +1,4 @@
-This page describes an alternative method to connect to the compute node on Openmind without having to note down the node name every time as described [here](https://github.com/sensein/sensein.github.io/wiki/Set-up-VS-Code-on-OpenMind-compute-node). Using this method, you don't even have to log on to Openmind first. Everything can be done from your local machine. 
+This page describes an alternative method to connect to the compute node on Openmind without having to note down the node name every time as described [here](https://github.com/sensein/sensein.github.io/wiki/Set-up-VS-Code-on-OpenMind-compute-node-(Method-01)). Using this method, you don't even have to log on to Openmind first. Everything can be done from your local machine. 
 
 ### Prerequisites:
 
