@@ -61,7 +61,7 @@ NOTE (Important):
 1. On your local machine, open a terminal (vscode or wherever), navigate to the folder where you have your tunnel.sh and run the following command
 
 ```
-scp tunnel.sh openmind:/destination/folder && scp openmind "sbatch /destination/folder/tunnel.sh"
+scp tunnel.sh openmind:/destination/folder && ssh openmind "sbatch /destination/folder/tunnel.sh"
 ```
 
 If I want to copy the file to my home directory, the command would look like `scp tunnel.sh openmind:~ && ssh openmind "sbatch tunnel.sh"`. (There are ways to create one SSH connection and run both the copy and sbatch commands but let's ignore it for now). Jot down the JOBID (just in case) as it may come in handy later when you finish your work.
