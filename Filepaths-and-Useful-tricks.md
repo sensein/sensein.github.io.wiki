@@ -1,6 +1,6 @@
 This page should be updated as filepaths that the lab uses change over time and as people develop useful tricks that are worth sharing.
 
-# Common filepaths
+# Common engaging filepaths
 - Dataset folders: `/orcd/data/satra/002/datasets/`
 - Project folders: `/orcd/data/satra/002/projects/`
 - User folder: `/orcd/data/satra/001/users/$USER/`
