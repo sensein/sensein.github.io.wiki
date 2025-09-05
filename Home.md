@@ -7,3 +7,5 @@ HBN wiki: https://github.com/sensein/hbn_fmri/wiki
 How to use VS Code on OpenMind/Engaging compute node: 
 - [Method 01](https://github.com/sensein/sensein.github.io/wiki/Set-up-VS-Code-on-OpenMind-compute-node-(Method-01))
 - [Method 02](https://github.com/sensein/sensein.github.io/wiki/Set-up-VS-Code-on-OpenMind-compute-node-(Method-02))
+
+Viewing a Jupyter notebook in browser:
