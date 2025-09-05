@@ -11,5 +11,5 @@ How to use VS Code on OpenMind/Engaging compute node:
 Viewing a Jupyter notebook in browser:
 - [Method 01](https://github.com/sensein/sensein.github.io/wiki/Jupyter-Notebook-from-Engaging-in-Browser): this is the only method I (Jordan) use, but it is likely possible to automate some of these steps
 
-Some useful filepaths/`.bashrc` tips:
+Some useful filepaths/`.bashrc` tips can be found [here](https://github.com/sensein/sensein.github.io/wiki/Filepaths-and-Useful-tricks)
 
