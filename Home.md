@@ -4,9 +4,9 @@ Engaging guide: [here](https://github.com/sensein/sensein.github.io/wiki/engagin
 
 HBN wiki: https://github.com/sensein/hbn_fmri/wiki
 
-How to use VS Code on OpenMind/Engaging compute node: 
-- [Method 01](https://github.com/sensein/sensein.github.io/wiki/Set-up-VS-Code-on-engaging-compute-node-(Method-01)) (updated)
-- [Method 02](https://github.com/sensein/sensein.github.io/wiki/Set-up-VS-Code-on-OpenMind-compute-node-(Method-02))
+How to use VS Code on Engaging compute node: 
+- [Method 01](https://github.com/sensein/sensein.github.io/wiki/Set-up-VS-Code-on-Engaging-compute-node-(Method-01)) (updated)
+- [Method 02](https://github.com/sensein/sensein.github.io/wiki/Set-up-VS-Code-on-OpenMind-compute-node-(Method-02)) (old openmind doc)
 
 Viewing a Jupyter notebook in browser:
 - [Method 01](https://github.com/sensein/sensein.github.io/wiki/Jupyter-Notebook-from-Engaging-in-Browser): this is the only method I (Jordan) use, but it is likely possible to automate some of these steps
