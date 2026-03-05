@@ -13,3 +13,6 @@ Viewing a Jupyter notebook in browser:
 
 Some useful filepaths `~/.bashrc` tips can be found [here](https://github.com/sensein/sensein.github.io/wiki/Filepaths-and-Useful-tricks)
 
+Data migrations
+- OpenMind SIG data: `/nese/mit/group/sig` → `/orcd/archive/satra/001/sig`
+- DANDI NESE data: `/nese/mit/group/dandi` → `/orcd/archive/satra/001/dandi`
